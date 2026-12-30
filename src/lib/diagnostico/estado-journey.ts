@@ -105,7 +105,7 @@ export function estadoJourneyDiagnostico(entrada: EntradaEstadoJourney): EstadoJ
         "Tu diagnóstico está cerrado y su informe disponible. El siguiente paso es convertir los hallazgos en acciones.",
       cuestionario: { respondidas, total, porcentaje: porcentajeCuestionario, completo },
       profundizacion,
-      siguiente: { label: "Construir mi Plan de Acción", ruta: "/plan-de-accion" },
+      siguiente: { label: "Construir mi Plan de Acción", ruta: "/plan-de-accion/entrada" },
       porcentajeModulo: 100,
     };
   }

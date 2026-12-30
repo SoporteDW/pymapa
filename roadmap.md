@@ -1,3 +1,9 @@
+## RF-01 · Recuperación demostrativa autorizada
+- [x] Separar shell y enlaces por rutas explícitas; índices productivos intactos.
+- [x] Accesos visibles y navegación por fichas, seguimiento, recargas y menú móvil comprobados.
+- [x] Pruebas RF-01 18/18, regresión 1447/1447 y navegador; entrega con commit y reversión, sin publicación.
+- [ ] Aceptación con cuenta empresarial real: requiere sesión del propietario; coexistencia verificada con sesión sintética sin acceso a datos reales.
+
 ## DEC-062 · G2.1 · Cierre técnico restringido
 - [x] Control versionado de números firmados; firmas heredadas textuales intactas, números exigen MME-SIGN/2.0.0.
 - [x] Rechazo estricto de evidencias nulas en contradicciones, con equivalencia Python.

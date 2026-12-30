@@ -58,7 +58,7 @@ function SeguimientoActividadPage() {
           subtitulo="El seguimiento se abre cuando la actividad queda validada en su workspace."
           migas={[
             { label: "Inicio", to: "/inicio" },
-            { label: "Seguimiento", to: "/seguimiento" },
+            { label: "Seguimiento", to: "/seguimiento/entrada" },
             { label: "Actividad" },
           ]}
         />
@@ -88,7 +88,7 @@ function SeguimientoActividadPage() {
         subtitulo="Qué se mide, cómo evolucionó y qué corresponde hacer con ese resultado."
         migas={[
           { label: "Inicio", to: "/inicio" },
-          { label: "Seguimiento", to: "/seguimiento" },
+          { label: "Seguimiento", to: "/seguimiento/entrada" },
           { label: "Actividad" },
         ]}
         acciones={
@@ -269,7 +269,7 @@ function SeguimientoActividadPage() {
                 }}
               />
               <Button asChild>
-                <Link to="/seguimiento">
+                <Link to="/seguimiento/entrada">
                   {proximoHito
                     ? "Continuar con mi Plan de Seguimiento"
                     : "Volver a mi Plan de Seguimiento"}

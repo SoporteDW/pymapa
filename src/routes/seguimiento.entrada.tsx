@@ -37,7 +37,7 @@ export const Route = createFileRoute("/seguimiento/entrada")({
 
 function EntradaSeguirPage() {
   const { hidratado, bloqueoDe } = useJourney();
-  const { seguimientos } = useSeguimiento();
+  const { seguimientos, hidratado: seguimientoHidratado } = useSeguimiento();
   const { marcar } = useHitosJourney();
   const bloqueo = bloqueoDe("seguir");
   const entregable = entregablePorId("plan-de-seguimiento");
@@ -46,9 +46,11 @@ function EntradaSeguirPage() {
   // nunca al montaje de la página ni al acceso directo por URL.
   const entrarASeguir = () => marcar("entradaSeguir");
 
-  if (!hidratado) return <LoadingState fullPage />;
+  if (!hidratado || !seguimientoHidratado) return <LoadingState fullPage />;
 
-  if (bloqueo) {
+  // Un seguimiento ya registrado puede consultarse aunque otras actividades
+  // sigan pendientes. No se modifica el cierre del plan ni sus estados.
+  if (bloqueo && seguimientos.length === 0) {
     return (
       <div className="space-y-6">
         <PageHeader
@@ -85,13 +87,21 @@ function EntradaSeguirPage() {
             que ajustar.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <Button size="lg" asChild onClick={entrarASeguir}>
-            <Link to="/seguimiento">
-              Ver mi Plan de Seguimiento
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </Button>
+        <CardContent className="space-y-3">
+          <h2 className="font-semibold">Seguimiento · datos simulados</h2>
+          {seguimientos.map((seguimiento) => (
+            <div key={seguimiento.id} className="space-y-2 rounded-lg border border-border bg-card p-3">
+              <p className="font-medium">{seguimiento.actividadTitulo}</p>
+              <p className="text-sm text-muted-foreground">{seguimiento.indicador.nombre}</p>
+              <Button asChild onClick={entrarASeguir}>
+                <Link to="/seguimiento/$actividad" params={{ actividad: seguimiento.actividadId }}>
+                  Ver mediciones y seguimiento
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          ))}
+          <Button asChild variant="outline"><Link to="/plan-de-accion/entrada">Volver al Plan de Acción demostrativo</Link></Button>
         </CardContent>
       </Card>
 

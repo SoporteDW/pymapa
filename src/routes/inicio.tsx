@@ -27,6 +27,8 @@ export const Route = createFileRoute("/inicio")({
         content:
           "Tu punto de partida: revisa el estado de tu empresa y descubre cuál es tu siguiente paso.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: InicioPage,
@@ -88,7 +90,7 @@ function InicioPage() {
             Tu perfil de empresa está incompleto. Con esos datos el recorrido resulta más claro.
           </span>
           <Button variant="outline" size="sm" asChild>
-            <Link to="/perfil">
+            <Link to="/demostracion">
               <UserRound className="mr-2 h-4 w-4" aria-hidden="true" />
               Completar perfil
             </Link>

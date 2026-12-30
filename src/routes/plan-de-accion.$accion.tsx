@@ -58,12 +58,12 @@ function FichaAccionPage() {
         }
         migas={[
           { label: "Inicio", to: "/inicio" },
-          { label: "Plan de acción", to: "/plan-de-accion" },
+          { label: "Plan de acción", to: "/plan-de-accion/entrada" },
           { label: ficha?.title ?? "Ficha" },
         ]}
         acciones={
           <Button variant="outline" asChild>
-            <Link to="/plan-de-accion">Volver al plan</Link>
+            <Link to="/plan-de-accion/entrada">Volver al plan</Link>
           </Button>
         }
       />
@@ -80,7 +80,7 @@ function FichaAccionPage() {
             description="La ficha solicitada no forma parte de tu plan de acción actual."
             icon={SearchX}
             actionLabel="Volver al plan de acción"
-            onAction={() => navigate({ to: "/plan-de-accion" })}
+            onAction={() => navigate({ to: "/plan-de-accion/entrada" })}
           />
         ) : (
           <div className="space-y-6">

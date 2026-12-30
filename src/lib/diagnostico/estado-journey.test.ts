@@ -59,7 +59,7 @@ describe("Macroentrega 4.1 · máquina de estados del diagnóstico", () => {
     expect(e.estado).toBe("diagnostico_final");
     expect(e.etiqueta).toBe("Completado");
     expect(e.porcentajeModulo).toBe(100);
-    expect(e.siguiente.ruta).toBe("/plan-de-accion");
+    expect(e.siguiente.ruta).toBe("/plan-de-accion/entrada");
   });
 });
 

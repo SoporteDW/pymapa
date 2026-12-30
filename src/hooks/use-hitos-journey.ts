@@ -24,10 +24,11 @@ export function useHitosJourney() {
   }, [version]);
 
   const marcar = useCallback((clave: ClaveHito) => {
-    setHitos((previos) => {
-      if (previos[clave]) return previos;
-      return guardarHitos({ ...previos, [clave]: true });
-    });
+    // La escritura avisa a las demás pantallas: hacerlo en el evento,
+    // nunca dentro del updater de React (que puede ejecutarse al renderizar).
+    const previos = leerHitos();
+    if (previos[clave]) return;
+    setHitos(guardarHitos({ ...previos, [clave]: true }));
   }, []);
 
   return { hitos, hidratado, marcar };

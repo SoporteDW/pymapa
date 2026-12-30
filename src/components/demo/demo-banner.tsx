@@ -9,8 +9,6 @@ import { FlaskConical, LogOut } from "lucide-react";
 export function DemoBanner() {
   const { isHydrated, demoActiva, modo, estado, salirDemo } = useModoDemo();
 
-  if (!isHydrated || !demoActiva) return null;
-
   return (
     <div
       role="status"
@@ -19,17 +17,17 @@ export function DemoBanner() {
       <span className="flex items-center gap-2">
         <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
         <span className="font-semibold">Modo demostración · datos simulados</span>
-        {estado.perfilNombre && (
+        {isHydrated && demoActiva && estado.perfilNombre && (
           <span className="text-primary/80">
             {estado.perfilNombre}
             {modo === "paso_a_paso" ? " · recorrido paso a paso" : " · escenario completo"}
           </span>
         )}
       </span>
-      <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={salirDemo}>
+      {isHydrated && demoActiva && <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={salirDemo}>
         <LogOut className="mr-1 h-3.5 w-3.5" aria-hidden="true" />
         Salir de demostración
-      </Button>
+      </Button>}
     </div>
   );
 }

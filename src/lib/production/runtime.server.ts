@@ -357,7 +357,7 @@ export function createSupabaseProductionRepository(): ProductionRepository {
           submitted_by: input.submittedBy,
           respondent_id: input.respondentId ?? null,
           acquisition_ref: input.acquisitionRef,
-          payload: aJson(input.payload),
+          payload: aJson(input.payload) as NonNullable<Json>,
         })
         .select("id, created_at")
         .single();
@@ -375,7 +375,7 @@ export function createSupabaseProductionRepository(): ProductionRepository {
           source_response_id: input.sourceResponseId,
           respondent_id: input.respondentId ?? null,
           variable_ref: input.variableRef,
-          value: aJson(input.value),
+          value: aJson(input.value) as NonNullable<Json>,
         })
         .select("id, created_at")
         .single();
@@ -570,7 +570,7 @@ export function createSupabaseProductionRepository(): ProductionRepository {
             finding_ref: r.findingRef,
             status: r.status,
             unresolved_states: r.unresolvedStates,
-            variable_states: aJson(r.variableStates),
+            variable_states: aJson(r.variableStates) as NonNullable<Json>,
             observation_ids: r.observationIds,
             evidence_ids: r.evidenceIds,
             resolution_requirement: r.resolutionRequirement,
@@ -1670,7 +1670,7 @@ export function createSupabaseProductionRepository(): ProductionRepository {
           knowledge_version_id: input.knowledgeVersionId,
           engine_version: input.engineVersion,
           reason: input.reason,
-          payload: aJson(input.payload),
+          payload: aJson(input.payload) as NonNullable<Json>,
           created_by: input.createdBy,
         })
         .select(COLUMNAS_SNAPSHOT)

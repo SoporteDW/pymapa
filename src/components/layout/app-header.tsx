@@ -44,7 +44,7 @@ export function AppHeader({ empresa, produccion = false, nombreEmpresaProductiva
             <PanelLeft className="h-5 w-5" aria-hidden="true" />
           </Button>
         )}
-        <Link to="/diagnostico-productivo" aria-label="pymapa, ir al inicio" className="ml-1 flex items-center">
+        <Link to={produccion ? "/diagnostico-productivo" : "/inicio"} aria-label="pymapa, ir al inicio" className="ml-1 flex items-center">
           <BrandLogo sinBadge={produccion} />
         </Link>
       </div>
@@ -56,6 +56,10 @@ export function AppHeader({ empresa, produccion = false, nombreEmpresaProductiva
           </span>
         )}
         <nav aria-label="Accesos rápidos" className="flex items-center gap-2 sm:gap-3">
+          {!produccion ? (
+            <Link to="/demostracion" className="text-sm text-primary">Ver demostraciones</Link>
+          ) : (
+          <>
           <Link
             to="/ayuda"
             aria-label="Ayuda"
@@ -75,8 +79,10 @@ export function AppHeader({ empresa, produccion = false, nombreEmpresaProductiva
             <User className="h-5 w-5" aria-hidden="true" />
             <span className="hidden sm:inline">Mi empresa</span>
           </Link>
+          </>
+          )}
         </nav>
-        {isHydrated && user ? (
+        {produccion && (isHydrated && user ? (
           <Button
             variant="ghost"
             size="icon"
@@ -92,7 +98,7 @@ export function AppHeader({ empresa, produccion = false, nombreEmpresaProductiva
               <LogIn className="h-5 w-5 text-primary" aria-hidden="true" />
             </Link>
           </Button>
-        )}
+        ))}
       </div>
     </header>
   );

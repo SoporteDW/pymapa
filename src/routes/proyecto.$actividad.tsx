@@ -68,7 +68,7 @@ function ProyectoFinanciablePage() {
         subtitulo="Vista de consulta · no modifica tu recorrido ni el estado de la Actividad."
         migas={[
           { label: "Inicio", to: "/inicio" },
-          { label: "Plan de Acción", to: "/plan-de-accion" },
+          { label: "Plan de Acción", to: "/plan-de-accion/entrada" },
           { label: "Proyecto" },
         ]}
       />

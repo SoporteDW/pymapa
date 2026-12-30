@@ -9,6 +9,8 @@ import { BloqueoEtapa } from "@/components/journey/bloqueo-etapa";
 import { LoadingState } from "@/components/ui/loading-state";
 import { useJourney } from "@/hooks/use-journey";
 import { useHitosJourney } from "@/hooks/use-hitos-journey";
+import { useWorkspace } from "@/hooks/use-workspace";
+import { BadgeEstadoEjecucion } from "@/components/workspace/badge-estado-ejecucion";
 
 export const Route = createFileRoute("/plan-de-accion/entrada")({
   head: () => ({
@@ -62,13 +64,14 @@ const mecanica = [
 function EntradaActuarPage() {
   const { hidratado, bloqueoDe } = useJourney();
   const { marcar } = useHitosJourney();
+  const { hidratado: workspaceHidratado, actividades } = useWorkspace();
   const bloqueo = bloqueoDe("actuar");
 
   // Los hitos no se marcan por visitar la URL: solo cuando el usuario decide
   // entrar a su Plan de Acción.
   const entrarAlPlan = () => marcar("entradaActuar");
 
-  if (!hidratado) return <LoadingState fullPage />;
+  if (!hidratado || !workspaceHidratado) return <LoadingState fullPage />;
 
 
   return (
@@ -96,13 +99,24 @@ function EntradaActuarPage() {
                 preguntar y empezamos a ejecutar, una Actividad a la vez.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <Button size="lg" asChild onClick={entrarAlPlan}>
-                <Link to="/plan-de-accion">
-                  Ver mi Plan de Acción
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </Link>
-              </Button>
+            <CardContent className="space-y-3">
+              <h2 className="font-semibold">Plan de Acción · datos simulados</h2>
+              {actividades.map((actividad) => (
+                <div key={actividad.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card p-3">
+                  <div className="space-y-1">
+                    <p className="font-medium">{actividad.titulo}</p>
+                    <BadgeEstadoEjecucion estado={actividad.estado} />
+                  </div>
+                  <Button asChild variant="outline" onClick={entrarAlPlan}>
+                    <Link to="/plan-de-accion/workspace/$actividad" params={{ actividad: actividad.id }}>Ver ficha de actividad</Link>
+                  </Button>
+                </div>
+              ))}
+              {actividades.length === 0 && <p className="text-sm text-muted-foreground">Todavía no hay actividades simuladas. Puedes cargar el caso completo desde Moda Origen.</p>}
+              <div className="flex flex-wrap gap-2">
+                <Button asChild variant="outline"><Link to="/plan-de-accion/cierre">Revisar cierre del plan</Link></Button>
+                <Button asChild><Link to="/seguimiento/entrada">Ver seguimiento de la demostración</Link></Button>
+              </div>
             </CardContent>
           </Card>
 

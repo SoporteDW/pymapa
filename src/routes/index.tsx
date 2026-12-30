@@ -92,6 +92,14 @@ function EntradaPage() {
         </p>
       </header>
 
+      <section aria-label="Demostraciones con datos simulados" className="rounded-2xl border border-primary/30 bg-primary/5 p-4">
+        <p className="mb-3 text-sm font-semibold">Demostraciones con datos simulados · sin iniciar sesión</p>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild><Link to="/moda-origen">Ver demo rápida Moda Origen</Link></Button>
+          <Button asChild variant="outline"><Link to="/demostracion">Ver las 5 empresas de ejemplo</Link></Button>
+        </div>
+      </section>
+
       <section aria-labelledby="recorrido" className="space-y-4">
         <h2 id="recorrido" className="text-lg font-semibold text-foreground">
           Así funciona el recorrido
@@ -151,11 +159,10 @@ function EntradaPage() {
                   Caso demostrativo
                 </span>
               </div>
-              <CardTitle className="text-xl">Demostración con el producto real</CardTitle>
+              <CardTitle className="text-xl">Demostración con datos simulados</CardTitle>
               <CardDescription>
-                La demostración se presentará con una empresa de demostración creada en vivo, usando
-                exactamente el mismo recorrido y el mismo diagnóstico que cualquier empresa. Sus datos
-                quedan aislados y marcados como demostración.
+                Recorre Moda Origen con actividades y mediciones de ejemplo, o explora las cinco
+                empresas simuladas. Es una demostración en este navegador, no una evaluación real.
               </CardDescription>
             </CardHeader>
             <CardContent className="mt-auto space-y-3">

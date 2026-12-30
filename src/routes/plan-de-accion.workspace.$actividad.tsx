@@ -80,7 +80,7 @@ function WorkspacePage() {
           subtitulo="Selecciona una actividad de tu plan de acción para trabajarla con su instrumento."
           migas={[
             { label: "Inicio", to: "/inicio" },
-            { label: "Plan de acción", to: "/plan-de-accion" },
+            { label: "Plan de acción", to: "/plan-de-accion/entrada" },
             { label: "Actividad" },
           ]}
         />
@@ -93,7 +93,7 @@ function WorkspacePage() {
           }
           icon={SearchX}
           actionLabel="Volver al plan de acción"
-          onAction={() => navigate({ to: "/plan-de-accion" })}
+          onAction={() => navigate({ to: "/plan-de-accion/entrada" })}
         />
       </div>
     );
@@ -141,7 +141,7 @@ function WorkspacePage() {
           subtitulo="Etapa 3 · Actuar — Comprende la actividad antes de ejecutarla."
           migas={[
             { label: "Inicio", to: "/inicio" },
-            { label: "Plan de Acción", to: "/plan-de-accion" },
+            { label: "Plan de Acción", to: "/plan-de-accion/entrada" },
             { label: "Ficha de Actividad" },
           ]}
         />
@@ -167,12 +167,12 @@ function WorkspacePage() {
           desdeSeguimiento
             ? [
                 { label: "Inicio", to: "/inicio" },
-                { label: "Seguimiento", to: "/seguimiento" },
+                { label: "Seguimiento", to: "/seguimiento/entrada" },
                 { label: "Actividad histórica" },
               ]
             : [
                 { label: "Inicio", to: "/inicio" },
-                { label: "Plan de acción", to: "/plan-de-accion" },
+                { label: "Plan de acción", to: "/plan-de-accion/entrada" },
                 { label: historico ? "Actividad histórica" : actividad.titulo },
               ]
         }
@@ -188,7 +188,7 @@ function WorkspacePage() {
             </Button>
           ) : (
             <Button variant="outline" asChild>
-              <Link to="/plan-de-accion">Volver al plan</Link>
+              <Link to="/plan-de-accion/entrada">Volver al plan</Link>
             </Button>
           )
         }
@@ -381,7 +381,7 @@ function WorkspacePage() {
             </Button>
           ) : (
             <Button asChild>
-              <Link to="/plan-de-accion">Volver al Plan de Acción</Link>
+              <Link to="/plan-de-accion/entrada">Volver al Plan de Acción</Link>
             </Button>
           )}
         </CardContent>

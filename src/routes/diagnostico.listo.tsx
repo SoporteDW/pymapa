@@ -214,7 +214,7 @@ function DiagnosticoListoPage() {
             </Link>
           </Button>
           <Button asChild size="lg" variant="secondary">
-            <Link to="/plan-de-accion">
+            <Link to="/plan-de-accion/entrada">
               Construir mi Plan de Acción
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>

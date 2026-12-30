@@ -55,7 +55,7 @@ export function DashboardEmptyState({
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">
         <Button asChild>
-          <Link to="/plan-de-accion">Ir a mi Plan de Acción</Link>
+          <Link to="/plan-de-accion/entrada">Ir a mi Plan de Acción</Link>
         </Button>
         <Button variant="link" className="h-auto px-0" asChild>
           <Link to="/resultados">Ver resultados</Link>

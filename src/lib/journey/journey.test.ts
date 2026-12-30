@@ -104,7 +104,7 @@ describe("Journey Maestro · cuatro etapas", () => {
       seguimientos: [],
     });
     expect(journey.activa).toBe("preparar");
-    expect(journey.bloqueo("diagnosticar")?.ruta).toBe("/perfil");
+    expect(journey.bloqueo("diagnosticar")?.ruta).toBe("/demostracion");
   });
 
   it("resume la ejecución del plan", () => {

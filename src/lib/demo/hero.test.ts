@@ -389,7 +389,7 @@ describe("Home orquestador", () => {
   it("pide primero el perfil en un recorrido nuevo", () => {
     const paso = siguientePasoOrquestado(contexto({ sesion: crearSesionVacia() }));
     expect(paso.tipo).toBe("completar_perfil");
-    expect(paso.ruta).toBe("/perfil");
+    expect(paso.ruta).toBe("/demostracion");
   });
 
   it("prioriza corregir el entregable sobre continuar otras actividades", () => {

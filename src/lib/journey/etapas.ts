@@ -34,7 +34,7 @@ export const etapasJourney: EtapaJourney[] = [
     numero: 1,
     titulo: "Preparar",
     descripcion: "Contamos con el contexto de tu empresa para poder interpretar todo lo demás.",
-    ruta: "/perfil",
+    ruta: "/demostracion",
     consultas: [],
   },
   {
@@ -53,7 +53,7 @@ export const etapasJourney: EtapaJourney[] = [
     numero: 3,
     titulo: "Actuar",
     descripcion: "Actividades priorizadas, ejecución con instrumentos, entrega y validación.",
-    ruta: "/plan-de-accion",
+    ruta: "/plan-de-accion/entrada",
     consultas: [
       { label: "Roadmap (vista temporal)", ruta: "/roadmap" },
       { label: "Colaboración", ruta: "/colaboracion" },
@@ -65,7 +65,7 @@ export const etapasJourney: EtapaJourney[] = [
     numero: 4,
     titulo: "Seguir",
     descripcion: "Comprobamos si las acciones ejecutadas produjeron resultados.",
-    ruta: "/seguimiento",
+    ruta: "/seguimiento/entrada",
     consultas: [{ label: "Indicadores", ruta: "/dashboard" }],
   },
 ];
@@ -126,7 +126,7 @@ export const etiquetaEstadoEtapa: Record<EstadoEtapaJourney, string> = {
 const BLOQUEO_PERFIL: BloqueoEtapa = {
   motivo: "Primero necesitamos el contexto de tu empresa para interpretar el diagnóstico.",
   label: "Completar el perfil de mi empresa",
-  ruta: "/perfil",
+  ruta: "/demostracion",
 };
 
 const BLOQUEO_DIAGNOSTICO: BloqueoEtapa = {
@@ -140,7 +140,7 @@ const BLOQUEO_EJECUCION: BloqueoEtapa = {
   motivo:
     "El seguimiento comprueba si lo ejecutado produjo resultados. Todavía no hay ninguna actividad validada que medir.",
   label: "Ir a mi Plan de Acción",
-  ruta: "/plan-de-accion",
+  ruta: "/plan-de-accion/entrada",
 };
 
 /** Estado de las cuatro etapas visibles a partir del estado real del recorrido. */

@@ -69,7 +69,7 @@ export interface ContextoRecorrido {
 
 /** Rutas que el orquestador puede proponer (evita rutas muertas). */
 const RUTAS_VALIDAS = [
-  "/perfil",
+  "/demostracion",
   "/moda-origen",
   "/diagnostico",
   "/diagnostico/cierre",
@@ -131,7 +131,7 @@ export function pendientesDelRecorrido(
         "Con el nombre, el sector y el tamaño podemos ordenar el recorrido y explicar cada paso.",
       porQue: "Sin contexto de la empresa, el diagnóstico no puede interpretarse.",
       label: "Completar perfil",
-      ruta: "/perfil",
+      ruta: "/demostracion",
     });
   }
 
@@ -357,7 +357,7 @@ export function pendientesDelRecorrido(
       descripcion: "Abre una ficha priorizada y trabájala con su instrumento.",
       porQue: "Ya hay prioridades interpretadas, pero ninguna actividad en ejecución.",
       label: "Ver plan de acción",
-      ruta: "/plan-de-accion",
+      ruta: "/plan-de-accion/entrada",
     });
   }
 

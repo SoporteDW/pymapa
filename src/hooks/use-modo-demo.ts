@@ -54,7 +54,7 @@ export function useModoDemo() {
     restaurarEmpresaReal();
     setEstado(modoDemoInicial());
     registrarEvento("demo_mode_exited", {});
-    if (typeof window !== "undefined") window.location.assign("/inicio");
+    if (typeof window !== "undefined") window.location.assign("/");
   }, []);
 
   return {

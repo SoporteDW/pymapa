@@ -43,8 +43,18 @@ export const RUTA_SEGUIMIENTO = "/seguimiento" as const;
 
 const PREFIJOS_PRODUCTIVOS = [RUTA_PLAN, "/plan-de-transformacion", RUTA_SEGUIMIENTO, RUTA_EMPRESA, RUTA_HUB, RUTA_RESULTADOS, "/capacidad", "/expediente", RUTA_ACCESO, "/invitacion", RUTA_AYUDA];
 
+/** RF-01: rutas demostrativas explícitas, iguales en servidor y navegador. */
+export function esRutaDemostrativaCompartida(pathname: string): boolean {
+  const ruta = pathname.replace(/\/+$/, "");
+  return ruta === "/plan-de-accion/entrada"
+    || ruta === "/plan-de-accion/cierre"
+    || /^\/plan-de-accion\/workspace\/[^/]+$/.test(ruta)
+    || /^\/seguimiento\/[^/]+$/.test(ruta);
+}
+
 /** Rutas del journey productivo (navegación sin enlaces legacy ni progreso demo). */
 export function esRutaProductiva(pathname: string): boolean {
+  if (esRutaDemostrativaCompartida(pathname)) return false;
   return PREFIJOS_PRODUCTIVOS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 

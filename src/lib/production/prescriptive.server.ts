@@ -81,7 +81,7 @@ export async function evaluateStoredPrescription(db: SupabaseClient<Database>, a
     if(existing.assessment_id!==input.assessmentId || existing.finding_id!==input.findingId || canonicalJson(payload['input'])!==canonicalJson(input)) throw new Error("PRESCRIPTION_REQUEST_REUSE_MISMATCH");
     return {id:existing.id,emissionDecision:"BLOCKED",semanticDecision:payload['semanticDecision'],lifecycleState:payload['lifecycleState']};
   }
-  const {data:stored,error}=await supabaseAdmin.from("prescriptive_decisions").insert({organization_id:org,assessment_id:input.assessmentId,finding_id:input.findingId,actor,request_id:input.requestId,prior_decision_ref:priorDecisionRef,payload:JSON.parse(JSON.stringify({...decision,input,sourceRefs:{evaluationRunId:run.id,caseId:finding.case_id,ruleRefs:finding.rule_refs,variableRefs:finding.variable_refs,observationIds:[...currentIds],evidenceIds:admittedIds}})) as Json}).select("id").single();
+  const {data:stored,error}=await supabaseAdmin.from("prescriptive_decisions").insert({organization_id:org,assessment_id:input.assessmentId,finding_id:input.findingId,actor,request_id:input.requestId,prior_decision_ref:priorDecisionRef,payload:JSON.parse(JSON.stringify({...decision,input,sourceRefs:{evaluationRunId:run.id,caseId:finding.case_id,ruleRefs:finding.rule_refs,variableRefs:finding.variable_refs,observationIds:[...currentIds],evidenceIds:admittedIds}})) as NonNullable<Json>}).select("id").single();
   if(error?.code === "23505") {
     const {data:retry,error:retryError}=await supabaseAdmin.from("prescriptive_decisions").select("*").eq("organization_id",org).eq("request_id",input.requestId).maybeSingle();
     const payload=retry?.payload as Record<string,Json|undefined> | undefined;

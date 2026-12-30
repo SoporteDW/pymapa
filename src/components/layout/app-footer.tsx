@@ -35,15 +35,15 @@ export function AppFooter({ className, produccion = false }: AppFooterProps) {
           />
           <span className="text-xs text-muted-foreground">
             pymapa es una plataforma de Digiway ·{" "}
-            <Link to="/ayuda" className="hover:text-primary">
-              Centro de ayuda
+            <Link to={produccion ? "/ayuda" : "/demostracion"} className="hover:text-primary">
+              {produccion ? "Centro de ayuda" : "Demostraciones"}
             </Link>
           </span>
         </div>
 
         <div className="flex flex-col gap-3 md:items-center">
           <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            {enlaces.map((enlace) => (
+            {(produccion ? enlaces : [{ label: "Volver a las demostraciones", to: "/demostracion" }]).map((enlace) => (
               <li key={enlace.label}>
                 <Link to={enlace.to} className="hover:text-primary">
                   {enlace.label}

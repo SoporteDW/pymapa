@@ -33,25 +33,25 @@ const iconos: Record<string, typeof Home> = {
   "/diagnostico": ClipboardList,
   "/resultados": BarChart3,
   "/diagnostico/especializados": ClipboardList,
-  "/plan-de-accion": ListTodo,
+  "/plan-de-accion/entrada": ListTodo,
   "/roadmap": RouteIcon,
   "/colaboracion": Users,
   "/apoyo": LifeBuoy,
-  "/seguimiento": LineChart,
+  "/seguimiento/entrada": LineChart,
   "/dashboard": LayoutDashboard,
 };
 
 /** Enlaces fuera de las etapas (no forman parte del avance). */
 export const navItems = [
   { id: "inicio", to: "/inicio", label: "Inicio", icon: Home },
-  { id: "perfil", to: "/perfil", label: "Perfil de empresa", icon: UserRound },
+  { id: "perfil", to: "/demostracion", label: "Perfil de empresa", icon: UserRound },
   { id: "diagnostico", to: "/diagnostico", label: "Diagnóstico", icon: ClipboardList },
   { id: "resultados", to: "/resultados", label: "Resultados", icon: BarChart3 },
-  { id: "plan-de-accion", to: "/plan-de-accion", label: "Plan de Acción", icon: ListTodo },
+  { id: "plan-de-accion", to: "/plan-de-accion/entrada", label: "Plan de Acción", icon: ListTodo },
   { id: "roadmap", to: "/roadmap", label: "Roadmap", icon: RouteIcon },
   { id: "dashboard", to: "/dashboard", label: "Indicadores", icon: LayoutDashboard },
-  { id: "seguimiento", to: "/seguimiento", label: "Seguimiento", icon: LineChart },
-  { id: "ayuda", to: "/ayuda", label: "Ayuda", icon: HelpCircle },
+  { id: "seguimiento", to: "/seguimiento/entrada", label: "Seguimiento", icon: LineChart },
+  { id: "ayuda", to: "/demostracion", label: "Demostraciones", icon: HelpCircle },
 ];
 
 interface AppSidebarProps {
@@ -151,8 +151,8 @@ export function AppSidebar({ collapsed = false, className }: AppSidebarProps) {
         <ul className="mt-4 space-y-1 border-t border-sidebar-border pt-3">
           <li>
             <ItemMenu
-              to="/ayuda"
-              label="Ayuda"
+              to="/demostracion"
+              label="Demostraciones"
               icon={HelpCircle}
               activo={currentPath === "/ayuda"}
               collapsed={collapsed}

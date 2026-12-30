@@ -100,7 +100,7 @@ export function ActionCard({
             <PuntosApoyoLista puntos={puntos} />
             <SolicitarColaboracionDialog accionId={ficha.id} accionTitulo={ficha.title} />
             <Button variant={esSiguiente ? "default" : "outline"} size="sm" asChild>
-              <Link to="/plan-de-accion/$accion" params={{ accion: ficha.id }}>
+              <Link to="/plan-de-accion/workspace/$actividad" params={{ actividad: ficha.id }}>
                 {esSiguiente ? "Abrir esta Actividad" : "Abrir ficha"}
                 <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
               </Link>

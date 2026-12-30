@@ -92,7 +92,7 @@ function CierrePlanPage() {
         subtitulo="Esto es lo que tu empresa ejecutó y validó en la etapa Actuar."
         migas={[
           { label: "Inicio", to: "/inicio" },
-          { label: "Plan de Acción", to: "/plan-de-accion" },
+          { label: "Plan de Acción", to: "/plan-de-accion/entrada" },
           { label: "Cierre" },
         ]}
       />
@@ -221,7 +221,7 @@ function CierrePlanPage() {
             </Button>
           ) : (
             <Button size="lg" asChild>
-              <Link to="/plan-de-accion">
+              <Link to="/plan-de-accion/entrada">
                 Volver a mis Actividades
                 <ArrowRight className="size-4" aria-hidden="true" />
               </Link>

@@ -32,6 +32,8 @@ export const Route = createFileRoute("/moda-origen")({
         content:
           "Retoma el recorrido de una pyme que ya respondió su diagnóstico y está a un paso de cerrarlo.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ModaOrigenPage,
@@ -58,9 +60,9 @@ const antecedentes = [
   },
   {
     icono: RouteIcon,
-    titulo: "Todavía no tiene plan ni seguimiento",
+    titulo: "Puedes ver el caso completo o recorrerlo paso a paso",
     descripcion:
-      "El plan de acción, la ejecución y la medición aparecerán cuando cierre formalmente su diagnóstico. Nada de eso viene precargado.",
+      "El caso completo incluye tres actividades simuladas y una medición a 30 días. El recorrido guiado empieza antes de cerrar el diagnóstico.",
   },
 ];
 
@@ -138,9 +140,9 @@ function ModaOrigenPage() {
         <CardHeader className="space-y-2">
           <CardTitle className="text-base">Qué harás a continuación</CardTitle>
           <CardDescription>
-            Al continuar, Pymapa carga este contexto y te ubica en el punto exacto del recorrido:
-            resolver los aspectos que faltan y cerrar el diagnóstico para habilitar el plan de
-            acción.
+            Elige el caso completo para consultar directamente las fichas y el seguimiento, o el
+            recorrido guiado para resolver las preguntas pendientes. Todo es ilustrativo y se
+            guarda solo en este navegador; no representa una evaluación empresarial real.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-2">

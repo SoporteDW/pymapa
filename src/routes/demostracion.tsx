@@ -339,7 +339,7 @@ function DemostracionPage() {
                 <Link to="/resultados">Resultados</Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
-                <Link to="/plan-de-accion">Plan de acción</Link>
+                <Link to="/plan-de-accion/entrada">Plan de acción</Link>
               </Button>
               <Button variant="outline" size="sm" asChild>
                 <Link to="/roadmap">Roadmap</Link>

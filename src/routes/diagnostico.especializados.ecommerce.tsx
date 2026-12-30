@@ -68,7 +68,7 @@ function DiagnosticoEcommerce() {
       description: iniciativa.accion.titulo,
       action: {
         label: "Ver plan",
-        onClick: () => void navigate({ to: "/plan-de-accion" }),
+        onClick: () => void navigate({ to: "/plan-de-accion/entrada" }),
       },
     });
   };
@@ -297,7 +297,7 @@ function DiagnosticoEcommerce() {
               Volver al instrumento
             </Button>
             <Button asChild>
-              <Link to="/plan-de-accion">
+              <Link to="/plan-de-accion/entrada">
                 Ver mi Plan de Acción
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>

@@ -107,7 +107,7 @@ function ResultadosPage() {
               resultado={resultado}
               accionPrimaria={
                 <Button size="sm" asChild>
-                  <Link to="/plan-de-accion">
+                  <Link to="/plan-de-accion/entrada">
                     Ver mi plan de acción
                     <ArrowRight className="ml-1 h-4 w-4" aria-hidden="true" />
                   </Link>
@@ -164,7 +164,7 @@ function ResultadosPage() {
                             </Link>
                           </Button>
                           <Button size="sm" variant="ghost" asChild>
-                            <Link to="/plan-de-accion">Ver ficha de acción</Link>
+                            <Link to="/plan-de-accion/entrada">Ver ficha de acción</Link>
                           </Button>
                         </>
                       }

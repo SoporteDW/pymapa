@@ -70,7 +70,7 @@ function RoadmapPage() {
         acciones={
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" asChild>
-              <Link to="/plan-de-accion">Ir a mi Plan de Acción</Link>
+              <Link to="/plan-de-accion/entrada">Ir a mi Plan de Acción</Link>
             </Button>
             {roadmap && (
               <Button variant="outline" onClick={reiniciar}>
